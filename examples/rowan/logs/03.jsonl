@@ -1,0 +1,6 @@
+{"timestamp":"2026-12-03T09:24:07Z","event":"export_queued","requestId":"req-202","jobId":"J-730","user":"nina.ross@rowan.example","resource":"invoice-summary","outcome":"accepted"}
+{"timestamp":"2026-12-03T09:24:10Z","event":"worker_assigned","requestId":"req-202","jobId":"J-730","user":"nina.ross@rowan.example","resource":"invoice-summary","workerHost":"worker01.rowan.example","workerPid":6804,"outcome":"started"}
+{"timestamp":"2026-12-03T09:24:12Z","event":"export_finished","requestId":"req-202","jobId":"J-730","user":"nina.ross@rowan.example","resource":"invoice-summary","workerHost":"worker01.rowan.example","workerPid":6804,"outcome":"complete"}
+{"timestamp":"2026-12-03T09:43:01Z","event":"export_queued","requestId":"req-204","jobId":"J-736","user":"maya.chen@rowan.example","resource":"invoice-summary","outcome":"accepted"}
+{"timestamp":"2026-12-03T09:43:09Z","event":"worker_assigned","requestId":"req-204","jobId":"J-736","user":"maya.chen@rowan.example","resource":"invoice-summary","workerHost":"worker01.rowan.example","workerPid":6912,"outcome":"started"}
+{"timestamp":"2026-12-03T09:43:26Z","event":"job_status_read","requestId":"req-205","jobId":"J-736","user":"maya.chen@rowan.example","resource":"invoice-summary","outcome":"running"}

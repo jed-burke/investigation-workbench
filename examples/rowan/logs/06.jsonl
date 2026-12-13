@@ -1,0 +1,3 @@
+{"ts":1796289851.57,"uid":"CROWAN000001","id.orig_h":"10.24.1.9","id.orig_p":53601,"id.resp_h":"10.24.0.53","id.resp_p":53,"proto":"udp","query":"approved-storage.rowan.example","qtype_name":"A","rcode_name":"NOERROR","answers":["192.0.2.80"]}
+{"ts":1796290908.57,"uid":"CROWAN000002","id.orig_h":"10.24.1.9","id.orig_p":53602,"id.resp_h":"10.24.0.53","id.resp_p":53,"proto":"udp","query":"health.hosting.example","qtype_name":"A","rcode_name":"NOERROR","answers":["198.51.100.82"]}
+{"ts":1796290992.57,"uid":"CROWAN000003","id.orig_h":"10.24.1.9","id.orig_p":53603,"id.resp_h":"10.24.0.53","id.resp_p":53,"proto":"udp","query":"delivery-sync.example","qtype_name":"A","rcode_name":"NOERROR","answers":["198.51.100.82"]}

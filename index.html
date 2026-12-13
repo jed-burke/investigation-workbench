@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investigation workbench</title>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap row"><div class="grow"><div class="eyebrow">ANALYST WORKSPACE &nbsp; / &nbsp; LOCAL</div><h1>Investigation workbench</h1></div>
+<label>Active case<select id="cases"></select></label><button data-do="newCase">+ New case</button><button data-do="backup">Back up case</button></div></header>
+<nav><div class="wrap row"><button data-do="tab" data-v="explore">Explore</button><button data-do="tab" data-v="sources">Sources</button><button data-do="tab" data-v="registry">Evidence registry</button><span id="summary" class="muted"></span></div></nav>
+<main class="wrap">
+<div id="status" role="status">Opening the case…</div>
+<section id="explore" hidden>
+<div class="panel accent">
+<div class="row"><label class="grow">Search records<input type="search" id="search" placeholder="IP, application, account or text"></label><label>Source<select id="source"></select></label><label>Pivot by<select id="group"></select></label><button data-do="reset">Reset</button></div>
+<div id="chips" class="row"></div>
+<form class="row" id="where"><label>Filter field<select id="field"></select></label><label>Condition<select id="op"><option value="eq">equals</option><option value="contains">contains</option><option value="ne">does not equal</option><option value="gte">at or after / ≥</option><option value="lte">at or before / ≤</option></select></label><label class="grow">Value<input id="value" placeholder="Enter an exact value or a search term"></label><button>+ Add filter</button></form>
+</div>
+<div class="row tools"><button data-do="code">View SQL / Python</button><button data-do="save">Save query</button><button data-do="saved" id="savedLabel">Saved queries</button><button data-do="logGuide">Log field guide</button><span class="grow muted" id="scope"></span><button data-do="showInspector" id="showInspector" aria-controls="inspector" aria-expanded="false" hidden>Record details</button><button data-do="commit" class="primary">Add to evidence</button></div>
+<div class="explore-layout" id="exploreLayout">
+<div class="panel gridpanel"><div class="row pad"><h2 id="count" class="grow">Records</h2><span id="selected"></span><button data-do="clearSelection" id="clearSelection">Clear selection</button><label>Fields<select id="columnView" disabled><option value="auto">Automatic</option><option value="normalized">Normalized fields</option></select></label><button data-do="chooseColumns" id="chooseColumns" disabled>Choose columns</button></div><div class="scroll" id="table"></div><div class="row pad"><span id="range" class="grow"></span><button data-do="prev">Previous</button><button data-do="next">Next</button></div></div>
+<aside id="inspector" class="panel inspector" aria-labelledby="inspectorTitle" hidden>
+<div class="row inspector-heading"><h2 id="inspectorTitle" class="grow">Record details</h2><button data-do="hideInspector" aria-label="Close record sidebar">Close</button></div>
+<div id="inspectorBody"></div>
+</aside>
+</div>
+</section>
+<section id="sources" hidden>
+<div class="panel accent"><h2>Link a source folder</h2><p>Start by choosing a folder of original logs. Scan it, review the files and import your selection. Open Explore to search or pivot, then add findings to the registry.</p>
+<form id="link" class="row"><label class="grow">Local folder<input id="folder" placeholder="Paste a folder path, or use Browse"></label><button>Link folder</button><button type="button" data-do="browse">Browse…</button><button type="button" class="primary" data-do="scan">Scan folder</button></form><p id="linked" class="muted"></p></div>
+<div id="staging" class="panel" hidden></div>
+<div class="panel"><div class="row"><h2 class="grow">Imported versions</h2><button data-do="verify">Verify archive</button></div><p>Explore uses active versions by default. Choose a specific version in the source menu to revisit older records.</p><div id="versions" class="scroll"></div></div>
+</section>
+<section id="registry" hidden><div class="row tools"><div class="grow"><h2>Evidence registry</h2><p>Open a finding to inspect its records, revise the assessment or review earlier versions.</p></div><button data-do="export" data-v="csv">Export CSV</button><button data-do="export" data-v="json">Full JSON</button></div><div id="entries"></div></section>
+<footer>Case database <code id="path"></code></footer>
+</main>
+<dialog id="modal" aria-labelledby="title"><div class="row heading"><h2 class="grow" id="title"></h2><button data-do="close" aria-label="Close dialog">Close</button></div><div id="notice" role="alert"></div><div id="body"></div></dialog>
+<template id="logGuide">
+<p>Open a single source to see its field names. Compare records across sources in Record details.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Log family</th><th scope="col">Recognition clues</th><th scope="col">What it shows</th><th scope="col">Evidence to find next</th></tr></thead>
+<tbody>
+<tr><th scope="row">Authentication &amp; Identity</th><td>Entra <code>userPrincipalName</code>, <code>ipAddress</code>, <code>status.errorCode</code></td><td>Who attempted to sign in, to which resource, and the identity provider's result.</td><td>Use an identity, a shared session identifier if available, and a time window to find the downstream action in application or resource audit logs.</td></tr>
+<tr><th scope="row">Endpoint / Host &amp; EDR</th><td>Sysmon <code>Image</code>, <code>ProcessGuid</code>, <code>CommandLine</code></td><td>A process, parent, file, or network event on a host, depending on what is collected.</td><td>Use <code>ProcessGuid</code> on related host events. Match connection metadata into network logs to establish what crossed the boundary.</td></tr>
+<tr><th scope="row">Network Flow &amp; Firewall</th><td>VPC Flow Logs <code>srcaddr</code>, <code>dstaddr</code>, <code>dstport</code>, <code>action</code></td><td>Observed traffic metadata and a network decision. Application outcomes require separate evidence.</td><td>Match addresses, ports, protocol and time to endpoint or proxy events. Check for a change in addresses across a proxy or NAT.</td></tr>
+<tr><th scope="row">DNS &amp; Web Proxy</th><td>Zeek DNS <code>query</code>, <code>qtype_name</code>, <code>answers</code>. Proxy method, destination and status.</td><td>A name lookup and its answer, or a request the proxy handled. A successful CONNECT establishes a tunnel.</td><td>Check which client later connected and which destination the proxy handled. Check application or destination audit for what passed through the tunnel.</td></tr>
+<tr><th scope="row">Web Server &amp; Application</th><td>IIS <code>c-ip</code>, <code>cs-method</code>, <code>cs-uri-stem</code>, <code>sc-status</code>. Apps may log request, job or object IDs.</td><td>The web response or an application action. HTTP 202 records acceptance for processing.</td><td>Follow a request ID into the app and a job ID into the worker. Look for an explicit outcome or a resource audit event.</td></tr>
+</tbody></table></div>
+</template>
+</body></html>

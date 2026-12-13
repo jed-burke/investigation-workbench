@@ -1,0 +1,9 @@
+#Software: Microsoft Internet Information Services 10.0
+#Version: 1.0
+#Date: 2026-12-03 09:20:02
+#Fields: date time s-ip cs-method cs-uri-stem s-port cs-username c-ip sc-status sc-substatus time-taken x-request-id
+2026-12-03 09:20:02 10.24.1.5 GET /reports 443 leo.gray@rowan.example 192.0.2.15 200 0 62 req-201
+2026-12-03 09:24:07 10.24.1.5 POST /api/reports/export 443 nina.ross@rowan.example 192.0.2.28 202 0 89 req-202
+2026-12-03 09:36:33 10.24.1.5 GET /reports 443 maya.chen@rowan.example 192.0.2.36 200 0 72 req-203
+2026-12-03 09:43:01 10.24.1.5 POST /api/reports/export 443 maya.chen@rowan.example 203.0.113.25 202 0 91 req-204
+2026-12-03 09:43:26 10.24.1.5 GET /api/reports/jobs/J-736 443 maya.chen@rowan.example 203.0.113.25 200 0 48 req-205

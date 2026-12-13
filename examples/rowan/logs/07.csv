@@ -1,0 +1,4 @@
+timestamp,client_ip,client_port,method,url,proxy_status,http_status,server_ip,server_port,elapsed_ms
+2026-12-03T09:24:12Z,10.24.2.17,54110,CONNECT,approved-storage.rowan.example:443,TCP_TUNNEL,200,192.0.2.80,443,768
+2026-12-03T09:43:10Z,10.24.1.22,54900,CONNECT,health.hosting.example:443,TCP_TUNNEL,200,198.51.100.82,443,500
+2026-12-03T09:43:16Z,10.24.2.17,55234,CONNECT,delivery-sync.example:443,TCP_TUNNEL,200,198.51.100.82,443,3188

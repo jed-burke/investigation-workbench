@@ -1,0 +1,10 @@
+timestamp,actor,ip,action,target,outcome
+2026-06-08T08:00:00Z,report-service,192.0.2.8,read,weekly-summary,success
+2026-06-08T08:02:10Z,jo,192.0.2.10,login,portal,success
+2026-06-08T08:04:05Z,mina,192.0.2.11,login,portal,success
+2026-06-08T09:00:00Z,report-service,192.0.2.8,read,weekly-summary,success
+2026-06-08T10:00:00Z,report-service,192.0.2.8,read,weekly-summary,success
+2026-06-08T10:07:04Z,report-service,198.51.100.20,read,contracts,denied
+2026-06-08T10:07:18Z,report-service,198.51.100.20,read,contracts,success
+2026-06-08T10:07:35Z,report-service,198.51.100.20,read,contracts,success
+2026-06-08T11:00:00Z,report-service,192.0.2.8,read,weekly-summary,success
