@@ -1,19 +1,17 @@
 # Investigation Workbench
 
-A single-investigator desktop workflow for exploring logs, reproducing queries in VS Code and recording findings. The browser talks to a Python process on this computer. No package installation, API key or external lookup is required.
+Investigation Workbench is a local tool for exploring logs, tracing activity across sources, and recording findings. It displays original field names when you open a single log and uses normalized columns for cross-source analysis. You can pin records side by side and reproduce queries in SQLite or Python.
 
-## Start here
+## Try Rowan
 
-**Launch with Start Workbench.cmd.** Opening index.html directly cannot connect to the case database. If a tab loses its connection, reopen the launcher and use the new tab. Keep the command window open while investigating. Harbor automatically links the bundled practice folder unless you already linked another folder.
+An export job at Rowan coincided with an unusual sign-in and outbound traffic. The demo includes 31 synthetic records across seven logs. The filenames are numbered so you can practice identifying the sources by their fields.
 
-1. Extract the whole ZIP if using the download. On Windows, double-click **Start Workbench.cmd**. Alternatively run `python workbench.py` in this folder. Use Python 3.11 or newer with SQLite JSON support. The optional native folder picker uses Tk. Pasting a folder path works without Tk.
-2. Keep the console open. If the browser does not open, copy the printed loopback URL. Stop with Ctrl+C in that console. Reopen with the same launcher next time.
-3. Use **New case** to open **Harbor** and try the bundled synthetic logs in [Exercises](EXERCISES.md), or link your own log folder in **Sources**.
-4. **Scan folder**, review the list and choose **Import selected**.
-5. In **Explore**, select a file and add filters or search. Choose **Pivot by** or click **Group** beside a column heading. Click a group to drill into its records or click a column name to sort.
-6. **View SQL / Python** exposes the query for the whole result. Practice mode lets you work first. Save frequently used queries. Open a saved query against its original source versions or rerun against all active files. Recheck the scope when switching.
-7. **Add to evidence** commits checked rows across pages. With no boxes checked it commits every matching event across all pages and groups. Drill into a group first to commit just that group. Record what happened separately from your assessment and alternatives.
-8. In **Evidence registry**, inspect the committed records, reopen the broader query, revise the judgment and export. CSV is a summary. Full JSON includes the revisions, source references, query, exact membership SQL and supporting records. A revision keeps the same supporting records. Commit a new finding for new evidence and cross-reference its ID in notes.
+1. Download or clone this repository. On Windows, double-click **Start Workbench.cmd**, or run `python workbench.py` from the repository folder with Python 3.11 or newer. Keep the console open and use the browser tab that launches. If it doesn't open, copy the loopback URL printed in the console.
+2. Click **New case**, enter **Rowan**, then go to **Sources → Scan folder → Import selected**. The bundled case links to `examples/rowan/logs`.
+3. In **Explore**, select one source at a time and look at **Original fields**. Find the IIS export request, then use its `x-request-id` to look for `requestId` in the application log.
+4. Pin one record from each source to compare them. Use **Log field guide** for a hint about what each source can establish and where to look next. Use **View SQL / Python** to reproduce a filter or pivot, or **Add to evidence** to record your observation.
+
+The [Rowan exercise](examples/rowan/README.md) has the full walkthrough and a collapsed debrief. For a shorter first run, try [Harbor](EXERCISES.md). To use your own logs, create a fresh case and link their folder in **Sources**. The app needs only Python with SQLite JSON support.
 
 ## Compare records across logs
 
@@ -74,3 +72,7 @@ Keep the repository to source files, documentation, tests and synthetic fixtures
 ## Check the installation
 
 Run `python -m unittest -v`. Tests create temporary cases, check refresh, version replay, Python parity, revisions and backup.
+
+## License
+
+[MIT](LICENSE)
